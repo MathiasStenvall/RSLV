@@ -118,7 +118,7 @@ public class rslvController {
             }
         });
 
-        config.routes.get("/", ctx -> ctx.redirect("/api/v1"));
+        // config.routes.get("/", ctx -> ctx.redirect("/api/v1"));
 
         config.routes.get("/api/v1/", ctx -> ctx.result("""
                 Welcome to RSLV API.\s

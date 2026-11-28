@@ -25,20 +25,20 @@ Content-Type: application/json
 ### POST with/without authentification
 POST localhost:7070/api/v1/exercise
 Content-Type: application/json
-Authorization: Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiIyIiwicm9sZSI6IkFETUlOIiwiZXhwIjoxNzkyNzc0OTU2LCJpYXQiOjE3OTI3NzEzNTZ9.wI7FR7GeLphRx0Xq_9Kl0uqlnys0NYK0FgG25thw1os
+Authorization: Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiIyIiwicm9sZSI6IkFETUlOIiwiZXhwIjoxNzkzODAwMjMyLCJpYXQiOjE3OTM3OTY2MzJ9.AaG0zzceuowj-5Y5j96m9qfhbKC64WhcH9TJ9b6ZbB4
 
 {}
 
 ### PUT with/without authentification
 PUT localhost:7070/api/v1/exercise/1352
 Content-Type: application/json
-Authorization: Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiIyIiwicm9sZSI6IkFETUlOIiwiZXhwIjoxNzkyNzc0OTU2LCJpYXQiOjE3OTI3NzEzNTZ9.wI7FR7GeLphRx0Xq_9Kl0uqlnys0NYK0FgG25thw1os
+Authorization: Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiIyIiwicm9sZSI6IkFETUlOIiwiZXhwIjoxNzkzNzk4NjE4LCJpYXQiOjE3OTM3OTUwMTh9.h9xDHvTJZNK_8Tm1vyhf9copMF3ehfLJU_UsR1Y5OGk
 
 {}
 
 ### DELETE with/without authentification (invalid id)
 DELETE localhost:7070/api/v1/exercise/1520
 Content-Type: application/json
-Authorization: Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiIyIiwicm9sZSI6IkFETUlOIiwiZXhwIjoxNzkyNzc0OTU2LCJpYXQiOjE3OTI3NzEzNTZ9.wI7FR7GeLphRx0Xq_9Kl0uqlnys0NYK0FgG25thw1os
+Authorization: Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiIyIiwicm9sZSI6IkFETUlOIiwiZXhwIjoxNzkzNzk4NjE4LCJpYXQiOjE3OTM3OTUwMTh9.h9xDHvTJZNK_8Tm1vyhf9copMF3ehfLJU_UsR1Y5OGk
 
 {}

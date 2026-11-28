@@ -39,6 +39,12 @@ public class ServerConfig {
             ExceptionMapper.exceptionMapping(config);
             new rslvController(config, userDAO, exerciseDAO, validator, jwtService).addRoutes();
             new ExerciseController(config, exerciseDAO, validator, jwtAuthenticator).addRoutes();
+            config.bundledPlugins.enableCors(cors -> {
+                cors.addRule(it -> {
+                    it.allowHost("http://localhost:5173",
+                               "https://rslv.mstenvall.dk");
+                });
+            });
         }).start(port);
     }
 
