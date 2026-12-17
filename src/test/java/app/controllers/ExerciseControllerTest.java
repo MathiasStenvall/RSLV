@@ -104,7 +104,9 @@ class ExerciseControllerTest {
                 "equipments": [
                 {"equipment": "barbell"}
                 ],
-                "targetMuscles": [],
+                "targetMuscles": [
+                {"targetMuscle": "pectorals"}
+                ],
                 "secondaryMuscles": []
                 }
                 """;
@@ -136,7 +138,9 @@ class ExerciseControllerTest {
                 "equipments": [
                 {"equipment": "barbell"}
                 ],
-                "targetMuscles": [],
+                "targetMuscles": [
+                {"targetMuscle": "pectorals"}
+                ],
                 "secondaryMuscles": []
                 }
                 """;
