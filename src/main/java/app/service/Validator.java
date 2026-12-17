@@ -24,7 +24,8 @@ public class Validator {
                         && e.getEquipments().stream().allMatch(eq -> eq != null && Arrays.stream(Equipment.values())
                         .anyMatch(equ -> equ.getValue().equals(eq.getEquipment()))), "Invalid equipment")
                 .check(e -> e.getInstructions() != null
-                        && !e.getInstructions().isBlank(), "Please provide instructions for the exercise").get();
+                        && !e.getInstructions().isBlank(), "Please provide instructions for the exercise")
+                .check(e -> e.getTargetMuscles() != null && !e.getTargetMuscles().isEmpty(), "Please provide a target muscle").get();
     }
 
     public boolean validateEmailAndPassword(String email, String password){

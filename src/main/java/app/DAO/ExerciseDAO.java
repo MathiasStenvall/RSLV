@@ -3,6 +3,7 @@ package app.DAO;
 import app.entities.Exercise;
 import app.entities.ExerciseBodyPart;
 import app.entities.ExerciseEquipment;
+import app.entities.ExerciseTargetMuscle;
 import jakarta.persistence.EntityManager;
 import jakarta.persistence.EntityManagerFactory;
 
@@ -65,6 +66,7 @@ public class ExerciseDAO {
 
             exercise.setBodyParts(checkBodyParts(em, exercise));
             exercise.setEquipments(checkEquipments(em, exercise));
+            exercise.setTargetMuscles(checkTargetMuscles(em, exercise));
 
             em.persist(exercise);
             em.getTransaction().commit();
@@ -78,6 +80,7 @@ public class ExerciseDAO {
 
             exercise.setBodyParts(checkBodyParts(em, exercise));
             exercise.setEquipments(checkEquipments(em, exercise));
+            exercise.setTargetMuscles(checkTargetMuscles(em, exercise));
 
             Exercise updated = em.merge(exercise);
             em.getTransaction().commit();
@@ -168,4 +171,26 @@ public class ExerciseDAO {
         return equipments;
     }
 
+
+    private Set<ExerciseTargetMuscle> checkTargetMuscles(EntityManager em, Exercise exercise) {
+        Set<ExerciseTargetMuscle> targetMuscles = new HashSet<>();
+
+        for (ExerciseTargetMuscle tm : exercise.getTargetMuscles()) {
+            ExerciseTargetMuscle found = em.createQuery(
+                            "SELECT t FROM ExerciseTargetMuscle t WHERE t.targetMuscle = :name",
+                            ExerciseTargetMuscle.class)
+                    .setParameter("name", tm.getTargetMuscle())
+                    .getResultStream()
+                    .findFirst()
+                    .orElse(null);
+
+            if (found == null) {
+                found = new ExerciseTargetMuscle();
+                found.setTargetMuscle(tm.getTargetMuscle());
+                em.persist(found);
+            }
+            targetMuscles.add(found);
+        }
+        return targetMuscles;
+    }
 }
